@@ -1,4 +1,3 @@
-# Roadmap for 2014
 Here follows the planning of the different 4.x.y releases:
 * 4.1.0-RC was released on 10/06/2014
 * 4.1.0 was released on 23/07/2014
