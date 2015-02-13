@@ -6,7 +6,7 @@ where the `CONTENT_TYPE` is equal to _"application/timestamp-query"_.
 
 To attach the authentication information (_simple credentials implementation based on a user name/password pair_) to the `DataLoader` the following method must be used:
 
-    dataloader.addAuthentication(host, -1, protocol, **timestampUserName**, **timestampPassword**);
+    dataloader.addAuthentication(host, -1, protocol, userName, password);
 
 ...and finally the code that creates the `OnlineTSPSource` object and associates to it the `dataLoader`:
 
