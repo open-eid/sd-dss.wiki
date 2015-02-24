@@ -8,7 +8,7 @@ certificateSource.setCheckSignature(false/true);
 certificateSource.setDataLoader(dataLoader);
 certificateSource.init();
 ```
-Note that the signature verification of the lists is optional. We highly recommend setting this attribute to true. It means that the certificate used to sign the LOTL must be provided. It is included with the framework:
+Note that the signature verification of the lists is optional. We highly recommend setting this attribute to true. It means that the certificate used to sign the LOTL must be provided. It is included in the framework:
 
 \dgmarkt-dss\apps\dss\demo\dss-demo-webapp\src\main\resources\ec.europa.eu.crt
 
