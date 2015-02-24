@@ -1,12 +1,13 @@
 In the European context "Certificate Validation" requires the use of European trusted lists. In the simplest case, where all the lists must be used the SD-DSS framework provides a simple mechanism for the consideration of this model.
 
 Here is an example of Java code using European trusted lists:
-
-`final TrustedListsCertificateSource certificateSource = new TrustedListsCertificateSource();`
-`certificateSource.setLotlUrl("https://ec.europa.eu/information_society/policy/esignature/trusted-list/tl-mp.xml");`<br/>
-`certificateSource.setCheckSignature(false/true);`<br/>
-`certificateSource.setDataLoader(dataLoader);`<br/>
-`certificateSource.init();`<br/>
+```
+final TrustedListsCertificateSource certificateSource = new TrustedListsCertificateSource();
+certificateSource.setLotlUrl("https://ec.europa.eu/information_society/policy/esignature/trusted-list/tl-mp.xml");
+certificateSource.setCheckSignature(false/true);
+certificateSource.setDataLoader(dataLoader);
+certificateSource.init();
+```
 Note that the signature verification of the lists is optional. We highly recommend setting this attribute to true. It means that the certificate used to sign the LOTL must be provided. It is included with the framework:
 
 \dgmarkt-dss\apps\dss\demo\dss-demo-webapp\src\main\resources\ec.europa.eu.crt
