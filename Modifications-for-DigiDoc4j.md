@@ -1,4 +1,9 @@
 # Custom commits to the repository
+## Summary
+- [Functionality that is necessary in DSS](#functionality-that-is-necessary-in-dss)
+- [Should investigate if needed in DSS](#should-investigate-if-needed-in-dss)
+- [Can be done directly in DigiDoc4j](#can-be-done-directly-in-digidoc4j)
+- [Can be discarded](#can-be-discarded)
 
 ## Functionality that is necessary in DSS
 Here is the list of functionality that is necessary for DigiDoc4j.
