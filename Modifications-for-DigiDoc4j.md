@@ -166,6 +166,11 @@ DDS-207480 DDS-1631 StateOfProvince, PostalCode correct order
 - That's already included in another commit
 - Should investigate if DSS supports that functionality
 
+### Trimming mimetype
+- Some test files have mimetype (application/vnd.etsi.asic-e+zip) with a line break. This is invalid container format
+- ASiCContainerValidator.getMimeType would call trim on reading the mimetype to remove any line breaks and whitespace
+- Not necessary as mimetype with linebreaks are invalid containers anyway
+
 
 ## Can be done directly in DigiDoc4j
 Here are features that could be done on DigiDoc4j side without changing DSS.
