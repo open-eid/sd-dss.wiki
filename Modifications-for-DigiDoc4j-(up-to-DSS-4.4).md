@@ -1,4 +1,5 @@
 # Custom commits to the repository
+Here are the changes that were made to the DSS library before the 4.6RC1 merge happened and all the changes were reviewed and added manually back to the new version.
 ## Summary
 - [Functionality that is necessary in DSS](#functionality-that-is-necessary-in-dss)
 - [Should investigate if needed in DSS](#should-investigate-if-needed-in-dss)
