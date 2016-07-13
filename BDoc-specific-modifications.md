@@ -4,6 +4,7 @@ These changes listed here are too Estonian BDoc standard specific and are not in
 
 #### BDoc container must contain manifest.xml
 - Storing manifest.xml file in asic container: https://github.com/open-eid/sd-dss/commit/a12da46d3de0cbfc2f605e83690884d07dd3e9d6
+- Manifest has been added to the main repository, so keeping it in our own fork is redundant: https://github.com/open-eid/sd-dss/commit/cbc5b31f11ee7de6e2f05db9471aae3aefc6147e
 
 #### Do not add a timestamp for BDoc-TM (timemark) signatures
 - #74204488 BDoc-TM support - adding TM Policy ID and Qualifier: https://github.com/open-eid/sd-dss/commit/5bd5e78dad00fbe35debc8ae5fe1b274eeab1477
@@ -22,6 +23,7 @@ These changes listed here are too Estonian BDoc standard specific and are not in
 - This is very jDigidoc specific. Not part of the standard
 - Needed for jDigidoc compatibility
 - BDoc-TM OCSP responder certificate element should have RESPONDER_CERT id that is needed by jDigiDoc: https://github.com/open-eid/sd-dss/commit/eeb4a951eba3bda62cba3ef0ce47c31d61b82c68
+- https://github.com/open-eid/sd-dss/commit/b6ed135267d4eced710998f1f6d10882f1405105
 
 #### Support for setting signature id
 - Possibility to set signature id
@@ -30,12 +32,15 @@ These changes listed here are too Estonian BDoc standard specific and are not in
 
 #### Encoding data file reference URIs
 - BDoc data file reference URIs must be encoded in xades signatures: https://github.com/open-eid/sd-dss/commit/558ab7a0a785d84e99ff83974d457282d6859165
+- Support for jDigidoc legacy URI encodings: https://github.com/open-eid/sd-dss/commit/2032aa2b459146ffaf007be32d4f76dda04c0d32 and https://github.com/open-eid/sd-dss/commit/9173c8ded2dc9395d723a0d427f72e29afd85ca1
 
 #### BDoc-TM signatures should be considered to have XAdES_BASELINE_LT level
 - BDoc-TM does not have a timestamp so technically it should not be considered as 'T' level - containing Trusted Time
 - But BDoc-TM has a timeMark which is embedded in OCSP response - Trusted Time is hidden in OCSP response
 - Therefore we say f... it, it's still XAdES_BASELINE_LT
 - #74204488 BDoc-TM signatures without timestamp are also considered to have XAdES_BASELINE_LT level: https://github.com/open-eid/sd-dss/commit/669b06191d9bdc84df59a76bba1f33e54c706b54
+- https://github.com/open-eid/sd-dss/commit/d83f9f73d25d1bc75c052e4d6acb93f083198f36
+- If EPES profile, then it's not T level: https://github.com/open-eid/sd-dss/commit/e865f734886dc5987109d1a7e2fbbbc1770a4ad3
 
 #### Use user-agent Zip comment in asic containers
 - We want to know what created a container: which library, version etc
