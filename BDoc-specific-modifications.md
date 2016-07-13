@@ -1,8 +1,8 @@
-# Changes introduced for BDoc support after merging with DSS version 4.6RC1
+# Changes introduced for BDoc support after merging with DSS version 4.6RC1 (and 4.7.RC1)
 
 These changes listed here are too Estonian BDoc standard specific and are not included in the main DSS repository.
 
-#### BDoc container must contain manifest.xml
+#### BDoc container must contain manifest.xml (obsolete)
 - Storing manifest.xml file in asic container: https://github.com/open-eid/sd-dss/commit/a12da46d3de0cbfc2f605e83690884d07dd3e9d6
 - Manifest has been added to the main repository, so keeping it in our own fork is redundant: https://github.com/open-eid/sd-dss/commit/cbc5b31f11ee7de6e2f05db9471aae3aefc6147e
 
@@ -42,17 +42,19 @@ These changes listed here are too Estonian BDoc standard specific and are not in
 - https://github.com/open-eid/sd-dss/commit/d83f9f73d25d1bc75c052e4d6acb93f083198f36
 - If EPES profile, then it's not T level: https://github.com/open-eid/sd-dss/commit/e865f734886dc5987109d1a7e2fbbbc1770a4ad3
 
-#### Use user-agent Zip comment in asic containers
+#### Use user-agent Zip comment in asic containers (obsolete)
 - We want to know what created a container: which library, version etc
 - #74203294 support for adding zip comments to bdoc containers: https://github.com/open-eid/sd-dss/commit/eaef6c1ce80c92a82c46044bb0529632f85e1bd7
+- This is now obsolete. ASIC is manipulated directly in D4J.
 
-#### Made DSS buildASiCContainer method public
+#### Made DSS buildASiCContainer method public (obsolete)
 - Technical commit so DigiDoc4j could manipulate the contents of asic containers
 - Made buildASiCContainer method public so it would be possible to remove BDoc signatures in Digidoc4j: https://github.com/open-eid/sd-dss/commit/be54d3af0fba54ab012b13d01d518a092ab0a8cc
+- This is now obsolete.
 
-#### Default signing certificate digest method is SHA-256
+#### Default signing certificate digest method is SHA-256 (obsolete)
 - The new DSS API doesn't allow setting xades signature signing certificate digest method through asic parameters and that xades parameter is not accessible
 - DigiDoc4j set it to SHA-256 before
 - When DigiDoc4j starts manipulating asic containers without DSS, then it's possible to specify this parameter in the xades parameters property when Xades signature service is used directly
 - #100649370 setting default signing certificate digest method to sha256 (temporarily): https://github.com/open-eid/sd-dss/commit/fa47665de4b8e49af46739847184b81c330d9a9a
-
+- This is now obsolete. This parameter can be set through D4J.
