@@ -1,4 +1,39 @@
-# Changes introduced for BDoc support after merging with DSS version 4.6RC1 (and 4.7.RC1)
+## Overview of the BDOC specific modifications 
+
+BDOC is basically ASIC-E containing XAdES LT TimeMark (not TimeStamp) signatures. Time Mark means that our OCSP responses also contain TimeStamping information. OCSP requests contain signature hash and responses are signed by the OCSP responder. OCSP responses are always added to the signature during signature creation and signatures without OCSP responses are not valid. This means that a separate TimeStamp element is not necessary, because OCSP response contains all the necessary data. OCSP “ProducedAt” time is trusted time.
+ 
+1. This means that BDOC signature is without TimeStamp element, but still has BASELINE_LT signature level.
+This commit here makes sure that the correct signature level would be used
+https://github.com/open-eid/sd-dss/commit/e865f734886dc5987109d1a7e2fbbbc1770a4ad3
+ 
+2. When creating XAdES LT level signatures, then TimeStamp should not be taken, only OCSP
+This commit stops TimeStamp from being taken
+https://github.com/open-eid/sd-dss/commit/5bd5e78dad00fbe35debc8ae5fe1b274eeab1477 (also includes change 3)
+Perhaps this functionality should be somewhere else and not in XAdESLevelBaselineT.java?
+ 
+3. BDOC signatures contain Policy ID with Qualifier attribute (also included in the previous commit)
+Policy ID value is “urn:oid:1.3.6.1.4.1.10015.1000.3.2.1” and Qualifier attribute value is “OIDAsURN”.
+Perhaps it would make sense to have Qualifier attribute included in the Policy.java file instead? It would make it configurable for us.
+(https://github.com/esig/dss/blob/master/dss-model/src/main/java/eu/europa/esig/dss/Policy.java)
+ 
+4. BDOC signature Policy also contains URL to the BDOC specification: https://www.sk.ee/repository/bdoc-spec21.pdf
+This is just a PDF document written in English, so it should not be downloaded during validation process.
+This exclusion has been added to SignedDocumentValidator class.
+https://github.com/open-eid/sd-dss/commit/e5d89e20d16571f7516f61c3faf489d9c9919335
+ 
+5. BDOC OCSP responder certificate element should have RESPONDER_CERT id (for legacy backward compatibility reasons)
+https://github.com/open-eid/sd-dss/commit/b6ed135267d4eced710998f1f6d10882f1405105
+I’m not sure how to include that without forking DSS.
+ 
+6. BDOC XAdES data file reference URI-s with special symbols (like + ! ‘ ( ) ~) must be encoded slightly differently (for legacy backward compatibility reasons)
+https://github.com/open-eid/sd-dss/commit/558ab7a0a785d84e99ff83974d457282d6859165
+https://github.com/open-eid/sd-dss/commit/2032aa2b459146ffaf007be32d4f76dda04c0d32
+Perhaps it would be possible to set custom OfflineResolver and encoder classes through DSS API?
+ 
+7. Support for setting signature (deterministic) id. This is not part of the BDOC standard, but our library uses that. I tried to make a pull request out of it, but I discovered, that it would break CADES and PADES signatures, so I didn’t do it.
+https://github.com/open-eid/sd-dss/commit/f66363e0ae8cd26683f41a3571847cad750b319d
+
+## Changes introduced for BDoc support after merging with DSS version 4.6RC1 (and 4.7.RC1)
 
 These changes listed here are too Estonian BDoc standard specific and are not included in the main DSS repository.
 
